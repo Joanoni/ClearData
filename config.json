@@ -1,0 +1,107 @@
+{
+  "target_excel_path": "./Ativos_TI_V5.xlsx",
+  "backup_policy": {
+    "modifications_threshold": 10,
+    "max_backups_to_keep": 5
+  },
+  "home_dashboard": {
+    "recent_items_count": 5
+  },
+  "sheets": [
+    {
+      "sheet_name": "SEM PATRIMONIO",
+      "data_start_row": 4,
+      "data_start_column": "A",
+      "columns": [
+        { "display_name": "fusion",              "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "fusion 2020",         "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "Admin local",         "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "Inventario",          "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "Patrimonio",          "type": "text",   "date_format": null, "select_options": [], "is_required": true,  "is_primary_key": true,  "show_in_list": true  },
+        { "display_name": "Host Antigo",         "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "Tipo",                "type": "select", "date_format": null, "select_options": ["NOTEBOOK","DESKTOP","MONITOR","IMPRESSORA","SCANNER","PROJETOR","SWITCH","ALL IN ONE","NAS","OUTROS"], "is_required": true,  "is_primary_key": false, "show_in_list": true  },
+        { "display_name": "Marca",               "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": true  },
+        { "display_name": "Modelo",              "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": true  },
+        { "display_name": "Processador",         "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "S.O",                 "type": "select", "date_format": null, "select_options": ["W7","W8.1","W10","W11","FREEBSD","PFSENSE","OUTROS"], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "memória",             "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "HD",                  "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "Serial",              "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": true  },
+        { "display_name": "Departamento",        "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": true  },
+        { "display_name": "Usuário",             "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": true  },
+        { "display_name": "Ramal",               "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "STATUS",              "type": "select", "date_format": null, "select_options": ["USADO","NOVO","ESTOQUE","DESCARTE","ROUBADO","EXTRAVIADO","VENDIDO","DOAÇÃO","CASE"], "is_required": true,  "is_primary_key": false, "show_in_list": true  },
+        { "display_name": "Data retirada",       "type": "date",   "date_format": "YYYY-MM-DD", "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "Pedido de Compra",    "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "LOCAL DE USO",        "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": true  },
+        { "display_name": "Ultimo usuário",      "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "Ultima formatação",   "type": "date",   "date_format": "YYYY-MM-DD", "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "ID do chamado (TERMO)", "type": "text", "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "SERIAL WINDOWS",      "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "OBS",                 "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false }
+      ]
+    },
+    {
+      "sheet_name": "DESATIVADOS",
+      "data_start_row": 4,
+      "data_start_column": "E",
+      "columns": [
+        { "display_name": "Patrimonio",          "type": "text",   "date_format": null, "select_options": [], "is_required": true,  "is_primary_key": true,  "show_in_list": true  },
+        { "display_name": "Host Antigo",         "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "Tipo",                "type": "select", "date_format": null, "select_options": ["NOTEBOOK","DESKTOP","MONITOR","IMPRESSORA","SCANNER","PROJETOR","SWITCH","ALL IN ONE","NAS","OUTROS"], "is_required": true,  "is_primary_key": false, "show_in_list": true  },
+        { "display_name": "Marca",               "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": true  },
+        { "display_name": "Modelo",              "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": true  },
+        { "display_name": "Processador",         "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "S.O",                 "type": "select", "date_format": null, "select_options": ["W7","W8.1","W10","W11","FREEBSD","PFSENSE","OUTROS"], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "memória",             "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "HD",                  "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "Serial",              "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": true  },
+        { "display_name": "Departamento",        "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": true  },
+        { "display_name": "Usuário",             "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": true  },
+        { "display_name": "Ramal",               "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "STATUS",              "type": "select", "date_format": null, "select_options": ["DESCARTE","ROUBADO","EXTRAVIADO","VENDIDO","DOAÇÃO","USADO","NOVO","ESTOQUE"], "is_required": true,  "is_primary_key": false, "show_in_list": true  },
+        { "display_name": "Data retirada",       "type": "date",   "date_format": "YYYY-MM-DD", "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "Pedido de Compra",    "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "LOCAL DE USO",        "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": true  },
+        { "display_name": "Ultimo usuário",      "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "Ultima formatação",   "type": "date",   "date_format": "YYYY-MM-DD", "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "ID do chamado (TERMO)", "type": "text", "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "SERIAL WINDOWS",      "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "OBS",                 "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false }
+      ]
+    },
+    {
+      "sheet_name": "EQUIP. ATIVOS",
+      "data_start_row": 5,
+      "data_start_column": "A",
+      "columns": [
+        { "display_name": "Acronis",             "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "AV sophos",           "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "Patrimonio",          "type": "text",   "date_format": null, "select_options": [], "is_required": true,  "is_primary_key": true,  "show_in_list": true  },
+        { "display_name": "Host Antigo",         "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "Tipo",                "type": "select", "date_format": null, "select_options": ["NOTEBOOK","DESKTOP","MONITOR","IMPRESSORA","SCANNER","PROJETOR","SWITCH","ALL IN ONE","NAS","VC INDUS","OUTROS"], "is_required": true,  "is_primary_key": false, "show_in_list": true  },
+        { "display_name": "Marca",               "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": true  },
+        { "display_name": "Modelo",              "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": true  },
+        { "display_name": "Processador",         "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "S.O",                 "type": "select", "date_format": null, "select_options": ["W7","W8.1","W10","W11","FREEBSD","PFSENSE","OUTROS"], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "memória",             "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "HD",                  "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "REPARO",              "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "Serial",              "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": true  },
+        { "display_name": "Departamento",        "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": true  },
+        { "display_name": "Usuário",             "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": true  },
+        { "display_name": "Ramal",               "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "STATUS",              "type": "select", "date_format": null, "select_options": ["USADO","NOVO","ESTOQUE","HOME OFFICE","DESCARTE","ROUBADO","EXTRAVIADO","RESERVADO"], "is_required": true,  "is_primary_key": false, "show_in_list": true  },
+        { "display_name": "Data retirada",       "type": "date",   "date_format": "YYYY-MM-DD", "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "Pedido de Compra",    "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "Filial de compra",    "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "LOCAL DE USO",        "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": true  },
+        { "display_name": "Ultimo usuário",      "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "Ultima formatação",   "type": "date",   "date_format": "YYYY-MM-DD", "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "ID do chamado (TERMO)", "type": "text", "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "SERIAL WINDOWS",      "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false },
+        { "display_name": "OBS",                 "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": false }
+      ]
+    }
+  ]
+}

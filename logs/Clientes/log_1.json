@@ -1,0 +1,40 @@
+[
+  {
+    "timestamp": "2026-03-26T17:30:55Z",
+    "operation": "UPDATE",
+    "username": "admin",
+    "before": {
+      "Data Cadastro": "01/03/2024",
+      "Email": "ana.silva@email.com",
+      "ID": 1,
+      "Nome": "Ana Silva",
+      "Status": "Ativo"
+    },
+    "after": {
+      "Data Cadastro": "",
+      "Email": "ana.silva@email.com",
+      "ID": 1,
+      "Nome": "Ana Silva",
+      "Status": "Inativo"
+    }
+  },
+  {
+    "timestamp": "2026-03-26T17:31:01Z",
+    "operation": "UPDATE",
+    "username": "admin",
+    "before": {
+      "Data Cadastro": "",
+      "Email": "ana.silva@email.com",
+      "ID": 1,
+      "Nome": "Ana Silva",
+      "Status": "Inativo"
+    },
+    "after": {
+      "Data Cadastro": "",
+      "Email": "ana.silva@email.com",
+      "ID": 1,
+      "Nome": "Ana Silva",
+      "Status": "Ativo"
+    }
+  }
+]

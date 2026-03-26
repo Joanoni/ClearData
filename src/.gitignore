@@ -1,0 +1,82 @@
+# ─── Backend (Go) ───────────────────────────────────────────────────────────────
+
+# Compiled binaries and executables
+backend/*.exe
+backend/*.exe~
+backend/*.dll
+backend/*.so
+backend/*.dylib
+backend/cleardata_server
+backend/cleardata_server.exe
+
+# Test binary, built with `go test -c`
+backend/*.test
+
+# Output of `go build`
+backend/main
+
+# Go module download cache (not needed in repo)
+backend/vendor/
+
+# Go workspace file
+backend/go.work
+backend/go.work.sum
+
+# Air live-reload tmp folder
+backend/tmp/
+
+# Environment / secrets
+backend/.env
+backend/.env.*
+backend/config/secrets_local.go
+
+# Seed-generated test data (regenerated on demand)
+backend/planilha_alvo.xlsx
+
+# ─── Frontend (Node / React / Vite) ─────────────────────────────────────────────
+
+# Dependencies
+frontend/node_modules/
+
+# Build output
+frontend/dist/
+frontend/build/
+
+# Vite cache
+frontend/.vite/
+
+# Environment files
+frontend/.env
+frontend/.env.*
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+
+# Editor / OS artefacts
+frontend/.DS_Store
+frontend/Thumbs.db
+
+# TypeScript build info
+frontend/*.tsbuildinfo
+
+# ESLint cache
+frontend/.eslintcache
+
+# Yarn / npm / pnpm lock files (keep package-lock.json, ignore others if mixed)
+frontend/yarn.lock
+frontend/.pnp
+frontend/.pnp.js
+frontend/.yarn/
+
+# ─── General ────────────────────────────────────────────────────────────────────
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor directories
+.idea/
+*.swp
+*.swo
+*~

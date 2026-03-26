@@ -1,0 +1,56 @@
+import React from 'react'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { AuthProvider } from './context/AuthContext'
+import { ConfigProvider } from './context/ConfigContext'
+import ProtectedRoute from './components/ProtectedRoute'
+import Sidebar from './components/Sidebar'
+import LoginPage from './pages/LoginPage'
+import HomePage from './pages/HomePage'
+import SheetPage from './pages/SheetPage'
+
+function AppLayout({ children }) {
+  return (
+    <div className="flex min-h-screen bg-gray-100">
+      <Sidebar />
+      <main className="flex-1 p-8 overflow-auto">
+        {children}
+      </main>
+    </div>
+  )
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AuthProvider>
+        <ConfigProvider>
+          <Routes>
+            <Route path="/login" element={<LoginPage />} />
+            <Route
+              path="/"
+              element={
+                <ProtectedRoute>
+                  <AppLayout>
+                    <HomePage />
+                  </AppLayout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/sheets/:sheetName"
+              element={
+                <ProtectedRoute>
+                  <AppLayout>
+                    <SheetPage />
+                  </AppLayout>
+                </ProtectedRoute>
+              }
+            />
+            {/* Catch-all: redirect to home */}
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </ConfigProvider>
+      </AuthProvider>
+    </BrowserRouter>
+  )
+}

@@ -1,0 +1,2 @@
+2026/03/26 12:40:24 FATAL: failed to load config: config: cannot read file "./config.json": open ./config.json: The system cannot find the file specified.
+exit status 1
