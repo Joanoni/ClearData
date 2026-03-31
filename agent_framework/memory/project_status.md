@@ -3,7 +3,7 @@
 ## ClearData — Project Status
 
 ### Current Phase
-**ALL PHASES COMPLETE** — Project delivered to user
+**Post-Delivery Enhancement** — User-requested fix: Edit/Add New modal layout parity with LogViewerModal (backdrop full-screen, flex-col card, PK in header, footer buttons)
 
 ### Phase Overview
 
@@ -13,6 +13,24 @@
 | 2 | The ClearData Engine (Backend Logic) | ✅ Complete |
 | 3 | Dynamic Web UI & Home Dashboard | ✅ Complete |
 | 4 | Integration & Polish | ✅ Complete |
+| 5 | Enhancement: Filtering, Pagination & Table UX | ✅ Complete |
+| 6 | Enhancement: Filter triggers on blur/Enter (not keystroke) | ✅ Complete |
+| 7 | Enhancement: Actions column first + item log viewer modal | ✅ Complete |
+| 8 | Bugfix: Log viewer modal 404 (Gin router conflict on /rows/:pk/logs) | ✅ Complete |
+| 9 | Enhancement: LogViewerModal UPDATE diff — show only changed fields | ✅ Complete |
+| 10 | Enhancement: LogViewerModal UI polish — backdrop full-screen, footer, scroll structure, empty→value diff | ✅ Complete |
+
+### Phase 5 Tasks
+
+| Task | Assignee | Status |
+|---|---|---|
+| Backend: Add query params `page`, `page_size`, `filters` (JSON) to `GET /api/sheets/:sheet/rows` | apd-backend-dev | ✅ Done |
+| Backend: Apply AND-logic multi-column filter in `ListRows` before pagination | apd-backend-dev | ✅ Done |
+| Backend: Return `total`, `page`, `page_size`, `rows` envelope in list response | apd-backend-dev | ✅ Done |
+| Frontend: Constrain table height so scroll is inside table, not page | apd-frontend-dev | ✅ Done |
+| Frontend: Add pagination controls (prev/next/page numbers) to table pages | apd-frontend-dev | ✅ Done |
+| Frontend: Add per-column filter inputs in table header (Excel-style) | apd-frontend-dev | ✅ Done |
+| Frontend: On filter/page change, call backend API with new params and re-render | apd-frontend-dev | ✅ Done |
 
 ### Phase 1 Tasks (Completed)
 

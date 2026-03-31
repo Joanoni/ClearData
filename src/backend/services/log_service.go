@@ -10,8 +10,8 @@ import (
 const logIndexPath = "./logs/index_logs.json"
 const logBaseDir = "./logs/"
 
-// logEntry represents a single audit log entry.
-type logEntry struct {
+// LogEntry represents a single audit log entry.
+type LogEntry struct {
 	Timestamp string                 `json:"timestamp"`
 	Operation string                 `json:"operation"`
 	Username  string                 `json:"username"`
@@ -35,7 +35,7 @@ func NewLogService() *LogService {
 // after: the row data after the operation (nil for DELETE)
 // username: from the JWT claims
 func (s *LogService) LogOperation(sheetName, pkValue, operation string, before, after map[string]interface{}, username string) error {
-	entry := logEntry{
+	entry := LogEntry{
 		Timestamp: time.Now().UTC().Format(time.RFC3339),
 		Operation: operation,
 		Username:  username,
@@ -52,7 +52,7 @@ func (s *LogService) LogOperation(sheetName, pkValue, operation string, before, 
 	logFilePath := fmt.Sprintf("%slog_%s.json", sheetLogDir, pkValue)
 
 	// Load existing log entries for this record (or start fresh).
-	var entries []logEntry
+	var entries []LogEntry
 	data, err := os.ReadFile(logFilePath)
 	if err == nil {
 		_ = json.Unmarshal(data, &entries)
@@ -96,4 +96,22 @@ func (s *LogService) updateIndex(sheetName, pkValue, logFilePath, lastMod string
 		return fmt.Errorf("log: cannot marshal index: %w", err)
 	}
 	return os.WriteFile(logIndexPath, out, 0644)
+}
+
+// GetRowLogs reads and returns all audit log entries for a specific record.
+// Returns an empty slice (not an error) when no log file exists yet.
+func (s *LogService) GetRowLogs(sheetName, pkValue string) ([]LogEntry, error) {
+	logFilePath := fmt.Sprintf("%s%s/log_%s.json", logBaseDir, sheetName, pkValue)
+	data, err := os.ReadFile(logFilePath)
+	if err != nil {
+		if os.IsNotExist(err) {
+			return []LogEntry{}, nil
+		}
+		return nil, fmt.Errorf("log: cannot read log file %s: %w", logFilePath, err)
+	}
+	var entries []LogEntry
+	if err := json.Unmarshal(data, &entries); err != nil {
+		return nil, fmt.Errorf("log: cannot parse log file %s: %w", logFilePath, err)
+	}
+	return entries, nil
 }

@@ -1,4 +1,10 @@
 {
+  "EQUIP. ATIVOS": {
+    "caio1": {
+      "last_mod": "2026-03-31T16:31:56Z",
+      "log_file": "./logs/EQUIP. ATIVOS/log_caio1.json"
+    }
+  },
   "SEM PATRIMONIO": {
     "FBS1060": {
       "last_mod": "2026-03-26T22:32:19Z",

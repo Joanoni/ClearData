@@ -24,6 +24,11 @@
 | 2026-03-26 | Frontend: DynamicForm initializes all fields from initialData on mount via useEffect | Ensures edit mode pre-fills correctly even when columns change between renders | components/DynamicForm.jsx | ✅ Active |
 | 2026-03-26 | Frontend: Vite proxy /api → http://localhost:8080 in dev; build output to dist/ | Standard Vite pattern; avoids CORS in dev; production serving handled by backend or reverse proxy | vite.config.js | ✅ Active |
 
+| 2026-03-31 | Frontend: Actions column moved to first position in DynamicTable | Improves UX — action buttons are immediately visible without scrolling right on wide tables | components/DynamicTable.jsx | ✅ Active |
+| 2026-03-31 | Frontend: LogViewerModal fetches GET /api/sheets/:sheet/rows/:pk/logs on open; reverses array for newest-first display | Log entries are stored oldest-first in backend; reversing client-side avoids backend change | components/LogViewerModal.jsx | ✅ Active |
+| 2026-03-31 | Frontend: logModal state in SheetPage uses { open, pkValue } shape | Allows clean reset to { open: false, pkValue: null } on close without separate state vars | pages/SheetPage.jsx | ✅ Active |
+| 2026-03-31 | Frontend: Edit/Add New modal refactored to match LogViewerModal pattern — fixed top-0 left-0 right-0 bottom-0 z-[9999] backdrop, flex flex-col card, flex-shrink-0 header/footer, overflow-y-auto flex-1 body, body scroll lock via useEffect | Eliminates backdrop clipping bug; DynamicForm footer buttons removed; form uses id="dynamic-form" so footer Submit button triggers via form= attribute; edit header shows PK value in purple | pages/SheetPage.jsx, components/DynamicForm.jsx | ✅ Active |
+
 ### Design Patterns
 - Dynamic schema: all backend and frontend behavior derived from config.json at runtime
 - Concurrency: sync.Mutex wraps all Excel I/O operations

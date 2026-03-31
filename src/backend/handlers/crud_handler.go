@@ -1,8 +1,10 @@
 package handlers
 
 import (
+	"encoding/json"
 	"fmt"
 	"net/http"
+	"strconv"
 	"strings"
 
 	"github.com/gin-gonic/gin"
@@ -101,7 +103,19 @@ func (h *CRUDHandler) afterWrite() {
 
 // ── List rows ────────────────────────────────────────────────────────────────
 
+// listRowsResponse is the paginated envelope returned by ListRows.
+type listRowsResponse struct {
+	Total    int                      `json:"total"`
+	Page     int                      `json:"page"`
+	PageSize int                      `json:"page_size"`
+	Rows     []map[string]interface{} `json:"rows"`
+}
+
 // ListRows handles GET /api/sheets/:sheet/rows
+// Query params:
+//   - page      int    1-based page number (default 1)
+//   - page_size int    rows per page (default 20, max 200)
+//   - filters   string URL-encoded JSON object {"ColumnName":"value",...}
 func (h *CRUDHandler) ListRows(c *gin.Context) {
 	sheetName := c.Param("sheet")
 	sc := h.findSheet(sheetName)
@@ -110,17 +124,84 @@ func (h *CRUDHandler) ListRows(c *gin.Context) {
 		return
 	}
 
+	// ── Parse pagination params ──────────────────────────────────────────────
+	page := 1
+	pageSize := 20
+
+	if p := c.Query("page"); p != "" {
+		if v, err := strconv.Atoi(p); err == nil && v >= 1 {
+			page = v
+		}
+	}
+	if ps := c.Query("page_size"); ps != "" {
+		if v, err := strconv.Atoi(ps); err == nil && v >= 1 {
+			if v > 200 {
+				v = 200
+			}
+			pageSize = v
+		}
+	}
+
+	// ── Parse filters param ──────────────────────────────────────────────────
+	var filters map[string]string
+	if f := c.Query("filters"); f != "" {
+		if err := json.Unmarshal([]byte(f), &filters); err != nil {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "invalid filters JSON: " + err.Error()})
+			return
+		}
+	}
+
+	// ── Fetch all rows from repository ───────────────────────────────────────
 	rows, err := h.repo.ListRows(sheetName)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
 	}
 
-	result := make([]map[string]interface{}, 0, len(rows))
-	for _, row := range rows {
+	// ── Apply AND-logic multi-column filter ──────────────────────────────────
+	filtered := rows
+	if len(filters) > 0 {
+		filtered = make([]map[string]interface{}, 0, len(rows))
+		for _, row := range rows {
+			match := true
+			for col, val := range filters {
+				cellVal := fmt.Sprintf("%v", row[col])
+				if !strings.Contains(strings.ToLower(cellVal), strings.ToLower(val)) {
+					match = false
+					break
+				}
+			}
+			if match {
+				filtered = append(filtered, row)
+			}
+		}
+	}
+
+	total := len(filtered)
+
+	// ── Paginate ─────────────────────────────────────────────────────────────
+	start := (page - 1) * pageSize
+	if start > total {
+		start = total
+	}
+	end := start + pageSize
+	if end > total {
+		end = total
+	}
+	pageRows := filtered[start:end]
+
+	// ── Apply show_in_list column filter ─────────────────────────────────────
+	result := make([]map[string]interface{}, 0, len(pageRows))
+	for _, row := range pageRows {
 		result = append(result, filterListColumns(sc, row))
 	}
-	c.JSON(http.StatusOK, result)
+
+	c.JSON(http.StatusOK, listRowsResponse{
+		Total:    total,
+		Page:     page,
+		PageSize: pageSize,
+		Rows:     result,
+	})
 }
 
 // ── Get single row ───────────────────────────────────────────────────────────
@@ -263,6 +344,30 @@ func (h *CRUDHandler) DeleteRow(c *gin.Context) {
 	h.afterWrite()
 
 	c.JSON(http.StatusOK, gin.H{"message": "row deleted"})
+}
+
+// ── Row audit logs ───────────────────────────────────────────────────────────
+
+// GetRowLogs handles GET /api/sheets/:sheet/rows/:pk/logs
+// Returns the full audit log for a single record.
+// Returns 200 [] when no log file exists yet.
+// Returns 404 when the sheet name is not in the config.
+func (h *CRUDHandler) GetRowLogs(c *gin.Context) {
+	sheetName := c.Param("sheet")
+	pkValue := c.Param("pk")
+
+	if h.findSheet(sheetName) == nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "sheet not found: " + sheetName})
+		return
+	}
+
+	entries, err := h.logger.GetRowLogs(sheetName, pkValue)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+
+	c.JSON(http.StatusOK, entries)
 }
 
 // ── Dashboard ────────────────────────────────────────────────────────────────

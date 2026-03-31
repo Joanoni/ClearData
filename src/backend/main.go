@@ -65,6 +65,7 @@ func main() {
 		// CRUD routes — sheet name is dynamic via :sheet param.
 		protected.GET("/sheets/:sheet/rows", crudHandler.ListRows)
 		protected.GET("/sheets/:sheet/rows/:pk", crudHandler.GetRow)
+		protected.GET("/sheets/:sheet/logs/:pk", crudHandler.GetRowLogs)
 		protected.POST("/sheets/:sheet/rows", crudHandler.CreateRow)
 		protected.PUT("/sheets/:sheet/rows/:pk", crudHandler.UpdateRow)
 		protected.DELETE("/sheets/:sheet/rows/:pk", crudHandler.DeleteRow)

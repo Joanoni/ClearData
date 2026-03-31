@@ -132,7 +132,7 @@ export default function DynamicForm({
   if (!columns || columns.length === 0) return null
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form id="dynamic-form" onSubmit={handleSubmit} className="space-y-4">
       {columns.map((col) => (
         <div key={col.display_name}>
           <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -154,23 +154,6 @@ export default function DynamicForm({
           {submitError}
         </div>
       )}
-
-      <div className="flex justify-end space-x-3 pt-2">
-        <button
-          type="button"
-          onClick={onCancel}
-          className="px-4 py-2 rounded-lg text-sm font-medium border border-gray-300 text-gray-700 hover:bg-gray-50 transition-colors"
-        >
-          Cancel
-        </button>
-        <button
-          type="submit"
-          disabled={submitting}
-          className="px-4 py-2 rounded-lg text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 disabled:bg-blue-400 transition-colors"
-        >
-          {submitting ? 'Saving...' : isEdit ? 'Update' : 'Create'}
-        </button>
-      </div>
     </form>
   )
 }
