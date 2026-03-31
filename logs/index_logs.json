@@ -1,21 +1,11 @@
 {
-  "Clientes": {
-    "1": {
-      "last_mod": "2026-03-26T17:31:01Z",
-      "log_file": "./logs/Clientes/log_1.json"
-    },
-    "12": {
-      "last_mod": "2026-03-26T17:31:41Z",
-      "log_file": "./logs/Clientes/log_12.json"
-    },
-    "4": {
-      "last_mod": "2026-03-26T17:34:06Z",
-      "log_file": "./logs/Clientes/log_4.json"
-    }
-  },
   "SEM PATRIMONIO": {
+    "FBS1060": {
+      "last_mod": "2026-03-26T22:32:19Z",
+      "log_file": "./logs/SEM PATRIMONIO/log_FBS1060.json"
+    },
     "FBS1164": {
-      "last_mod": "2026-03-26T17:46:46Z",
+      "last_mod": "2026-03-26T18:05:50Z",
       "log_file": "./logs/SEM PATRIMONIO/log_FBS1164.json"
     }
   }
