@@ -79,7 +79,7 @@
         { "display_name": "AV sophos",           "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": true },
         { "display_name": "Patrimonio",          "type": "text",   "date_format": null, "select_options": [], "is_required": true,  "is_primary_key": true,  "show_in_list": true  },
         { "display_name": "Host Antigo",         "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": true },
-        { "display_name": "Tipo",                "type": "select", "date_format": null, "select_options": ["NOTEBOOK","DESKTOP","MONITOR","IMPRESSORA","SCANNER","PROJETOR","SWITCH","ALL IN ONE","NAS","VC INDUS","OUTROS"], "is_required": true,  "is_primary_key": false, "show_in_list": true  },
+        { "display_name": "Tipo",                "type": "select", "date_format": null, "select_options": ["NOTEBOOK","DESKTOP","MONITOR","IMPRESSORA","SCANNER","PROJETOR","SWITCH","ALL IN ONE","NAS","VC INDUS","OUTROS", "brubs"], "is_required": true,  "is_primary_key": false, "show_in_list": true  },
         { "display_name": "Marca",               "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": true  },
         { "display_name": "Modelo",              "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": true  },
         { "display_name": "Processador",         "type": "text",   "date_format": null, "select_options": [], "is_required": false, "is_primary_key": false, "show_in_list": true },

@@ -19,6 +19,82 @@ const (
 	tokenTTL      = 24 * time.Hour
 )
 
+// changePasswordRequest is the JSON body expected by POST /api/auth/change-password.
+type changePasswordRequest struct {
+	CurrentPassword string `json:"current_password"`
+	NewPassword     string `json:"new_password"`
+}
+
+// ChangePassword handles POST /api/auth/change-password.
+// It validates the current password for the authenticated user and rewrites
+// ClearData/login.txt with the new password, preserving all other lines.
+func ChangePassword(c *gin.Context) {
+	var req changePasswordRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "current_password and new_password are required"})
+		return
+	}
+	if req.CurrentPassword == "" || req.NewPassword == "" {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "current_password and new_password are required"})
+		return
+	}
+
+	username := c.GetString("username")
+
+	// Validate current password.
+	ok, err := validateCredentials(username, req.CurrentPassword)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("cannot read credentials file: %v", err)})
+		return
+	}
+	if !ok {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "current password is incorrect"})
+		return
+	}
+
+	// Read all lines from login.txt, update the matching user line.
+	f, err := os.Open(loginFilePath)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("cannot open credentials file: %v", err)})
+		return
+	}
+
+	var lines []string
+	scanner := bufio.NewScanner(f)
+	for scanner.Scan() {
+		line := scanner.Text()
+		trimmed := strings.TrimSpace(line)
+		if trimmed == "" || strings.HasPrefix(trimmed, "#") {
+			lines = append(lines, line)
+			continue
+		}
+		parts := strings.SplitN(trimmed, ":", 2)
+		if len(parts) == 2 && parts[0] == username {
+			lines = append(lines, username+":"+req.NewPassword)
+		} else {
+			lines = append(lines, line)
+		}
+	}
+	f.Close()
+
+	if err := scanner.Err(); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("error reading credentials file: %v", err)})
+		return
+	}
+
+	// Write updated content back atomically.
+	content := strings.Join(lines, "\n")
+	if len(lines) > 0 {
+		content += "\n"
+	}
+	if err := os.WriteFile(loginFilePath, []byte(content), 0644); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": fmt.Sprintf("cannot write credentials file: %v", err)})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"message": "Password updated successfully"})
+}
+
 // loginRequest is the JSON body expected by POST /api/auth/login.
 type loginRequest struct {
 	Username string `json:"username" binding:"required"`

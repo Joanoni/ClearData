@@ -7,6 +7,8 @@ import Sidebar from './components/Sidebar'
 import LoginPage from './pages/LoginPage'
 import HomePage from './pages/HomePage'
 import SheetPage from './pages/SheetPage'
+import AIPage from './pages/AIPage'
+import ChangePasswordPage from './pages/ChangePasswordPage'
 
 function AppLayout({ children }) {
   return (
@@ -42,6 +44,26 @@ export default function App() {
                 <ProtectedRoute>
                   <AppLayout>
                     <SheetPage />
+                  </AppLayout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/ai"
+              element={
+                <ProtectedRoute>
+                  <AppLayout>
+                    <AIPage />
+                  </AppLayout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/change-password"
+              element={
+                <ProtectedRoute>
+                  <AppLayout>
+                    <ChangePasswordPage />
                   </AppLayout>
                 </ProtectedRoute>
               }

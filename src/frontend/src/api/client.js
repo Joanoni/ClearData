@@ -19,10 +19,16 @@ apiClient.interceptors.request.use(
 )
 
 // Response interceptor: on 401, clear token and redirect to /login
+// Pass { skipAuthRedirect: true } in the request config to suppress the redirect
+// (used by ChangePasswordPage where 401 means "wrong current password", not expired token)
 apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response && error.response.status === 401) {
+    if (
+      error.response &&
+      error.response.status === 401 &&
+      !error.config?.skipAuthRedirect
+    ) {
       localStorage.removeItem(TOKEN_KEY)
       window.location.href = '/login'
     }
