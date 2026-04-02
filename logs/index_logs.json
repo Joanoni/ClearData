@@ -1,5 +1,9 @@
 {
   "EQUIP. ATIVOS": {
+    "123": {
+      "last_mod": "2026-03-31T19:45:17Z",
+      "log_file": "./logs/EQUIP. ATIVOS/log_123.json"
+    },
     "caio1": {
       "last_mod": "2026-03-31T16:31:56Z",
       "log_file": "./logs/EQUIP. ATIVOS/log_caio1.json"

@@ -3,7 +3,7 @@
 ## ClearData — Project Status
 
 ### Current Phase
-**Post-Delivery Enhancement** — User-requested fix: Edit/Add New modal layout parity with LogViewerModal (backdrop full-screen, flex-col card, PK in header, footer buttons)
+**Phase 15: Sidebar Logo Polish** — Removed dark rounded-square container from logo display; logo now renders directly as a bare `<img>` without any background box.
 
 ### Phase Overview
 
@@ -19,6 +19,10 @@
 | 8 | Bugfix: Log viewer modal 404 (Gin router conflict on /rows/:pk/logs) | ✅ Complete |
 | 9 | Enhancement: LogViewerModal UPDATE diff — show only changed fields | ✅ Complete |
 | 10 | Enhancement: LogViewerModal UI polish — backdrop full-screen, footer, scroll structure, empty→value diff | ✅ Complete |
+| 11 | AI Intelligence Layer — Anthropic chat, global search, .env secrets, in-chat table rendering | ✅ Complete |
+| 12 | AI Token Overflow Fix — remove config JSON from system prompt, add get_config tool | ✅ Complete |
+| 13 | Change Password Feature — POST /api/auth/change-password + ChangePasswordPage UI | ✅ Complete |
+| 14 | Sidebar Active User Display — decode JWT `sub` claim, show username below project name, push nav links down | ✅ Complete |
 
 ### Phase 5 Tasks
 

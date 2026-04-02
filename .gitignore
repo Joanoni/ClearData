@@ -1,0 +1,15 @@
+# Environment variables - never commit secrets
+.env
+.env.*
+!.env.example
+
+# Node modules
+node_modules/
+
+# Go build artifacts
+*.exe
+*.exe~
+
+# OS files
+.DS_Store
+Thumbs.db
