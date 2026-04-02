@@ -1,4 +1,6 @@
 {
+  "app_name": "ClearData",
+  "logo_path": "/logo.png",
   "target_excel_path": "./Ativos_TI_V5.xlsx",
   "backup_policy": {
     "modifications_threshold": 1,

@@ -3,7 +3,7 @@
 ## ClearData — Project Status
 
 ### Current Phase
-**Phase 13: Change Password Feature** — Add a Change Password screen so authenticated users can update their own password stored in `ClearData/login.txt`.
+**Phase 15: Sidebar Logo Polish** — Removed dark rounded-square container from logo display; logo now renders directly as a bare `<img>` without any background box.
 
 ### Phase Overview
 
@@ -22,6 +22,7 @@
 | 11 | AI Intelligence Layer — Anthropic chat, global search, .env secrets, in-chat table rendering | ✅ Complete |
 | 12 | AI Token Overflow Fix — remove config JSON from system prompt, add get_config tool | ✅ Complete |
 | 13 | Change Password Feature — POST /api/auth/change-password + ChangePasswordPage UI | ✅ Complete |
+| 14 | Sidebar Active User Display — decode JWT `sub` claim, show username below project name, push nav links down | ✅ Complete |
 
 ### Phase 5 Tasks
 

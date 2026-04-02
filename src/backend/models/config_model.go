@@ -2,6 +2,8 @@ package models
 
 // AppConfig is the top-level structure parsed from config.json.
 type AppConfig struct {
+	AppName         string        `json:"app_name"`
+	LogoPath        string        `json:"logo_path"`
 	TargetExcelPath string        `json:"target_excel_path"`
 	BackupPolicy    BackupPolicy  `json:"backup_policy"`
 	HomeDashboard   HomeDashboard `json:"home_dashboard"`

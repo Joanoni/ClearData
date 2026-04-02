@@ -1,19 +1,15 @@
 <message_metadata>
 from: user
-to: apd-headhunter
-subject: New Project Briefing
+to: apd-project-manager
+subject: Sidebar improvements
 </message_metadata>
 
 <message_body>
 
-## Project Description
-{{brief description of what the project should do}}
-
-## Tech Stack
-{{languages, frameworks, and tools to use}}
-
-## Success Criteria
-- {{criterion 1}}
-- {{criterion 2}}
-
+Quero que tire o pt-6 do header da sidebar, quero que fique sem padding top.
+Quero que tire o mb-4 do logo, quereo que fique junto o logo e o nome.
+Quero que aumente um pouco o tamanho do logo.
 </message_body>
+
+
+IMPORTANTE: Quando for ler imagens, leia somente uma imagem por vez e nenhum outro arquivo junto, não peça nenhum outro arquivo junto na mesma requisição.

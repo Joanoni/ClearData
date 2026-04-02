@@ -3,6 +3,9 @@
 ## Record of Significant Decisions
 | Date | Decision | Rationale | Impact | Status |
 |---|---|---|---|---|
+| 2026-04-02 | `app_name` and `logo_path` added to `AppConfig` top-level in `config.json` | Allows any deployment to brand the sidebar without touching source code; logo served as a static asset from Vite `public/` | Backend model + config.json + Sidebar.jsx | ✅ Active |
+| 2026-04-02 | Sidebar layout changed from `min-h-screen` flex column to `h-screen` with `flex-shrink-0` header/footer and `flex-1 overflow-y-auto` nav | Fixes the bug where logout/change-password were hidden below the fold on pages with many nav items; sidebar now always fills exactly the viewport height | Sidebar.jsx + App.jsx | ✅ Active |
+| 2026-04-02 | App layout root changed from `flex min-h-screen` to `flex h-screen overflow-hidden`; `<main>` uses `overflow-y-auto` | Decouples sidebar scroll from page scroll — sidebar stays fixed while main content scrolls independently | App.jsx | ✅ Active |
 | 2026-03-26 | Initial Team Provisioning | Setup of APD environment for ClearData | Global | ✅ Active |
 | 2026-03-26 | Three-agent team: project-manager, backend-dev, frontend-dev | Matches the 3-role roster defined in the project briefing; no testers required per Section 8 (No Tests constraint) | Global | ✅ Active |
 | 2026-03-26 | No tester agents provisioned | Briefing Section 8 explicitly states "No Tests: Focus on implementation and PM manual review" | Global | ✅ Active |
@@ -44,6 +47,9 @@
 | 2026-04-01 | ChangePassword reads login.txt line-by-line, rewrites only the matching `username:password` line, preserves blank lines and `#` comments | Consistent with existing validateCredentials pattern; atomic rewrite via os.WriteFile avoids partial-write corruption | handlers/auth.go | ✅ Active |
 | 2026-04-01 | `apiClient` patched with `skipAuthRedirect: true` config option to suppress the 401→/login redirect for the change-password endpoint | The backend returns 401 when the current password is wrong — not an expired token; without this flag the interceptor would log the user out on a wrong-password attempt | api/client.js, pages/ChangePasswordPage.jsx | ✅ Active |
 | 2026-04-01 | ChangePasswordPage uses a centered card inside AppLayout (not full-screen like LoginPage) with `min-h-[calc(100vh-4rem)]` flex centering | Consistent with being an authenticated page inside the sidebar layout; mirrors LoginPage card style but scoped to the main content area | pages/ChangePasswordPage.jsx | ✅ Active |
+
+| 2026-04-01 | `AuthContext` derives `username` from JWT `sub` claim via `atob` on the base64url middle segment; exposed as `username` in context value; computed with `useMemo` keyed on `token` | No library needed — `atob` + `JSON.parse` is sufficient for HS256 JWTs; `useMemo` avoids re-decoding on unrelated renders | context/AuthContext.jsx | ✅ Active |
+| 2026-04-01 | Sidebar header shows "ClearData" + `👤 {username}` second line (`text-gray-400 text-xs mt-1`); nav top padding changed from `py-4` to `pt-6 pb-4` | Provides visual identity of the logged-in user without adding a separate UI element; conditional render (`username &&`) handles null gracefully | components/Sidebar.jsx | ✅ Active |
 
 ### Design Patterns
 - Dynamic schema: all backend and frontend behavior derived from config.json at runtime
